@@ -1,0 +1,40 @@
+{
+  "siteTitleEnglish": "STATE KALOLSAVAM TROPHY COMMITTEE",
+  "siteTitleMalayalam": "സംസ്ഥാന കലോത്സവം ട്രോഫി കമ്മിറ്റി",
+  "introEnglish": "A permanent digital home for the State Kalolsavam Trophy, its history, district winners, committee members and annual memories.",
+  "introMalayalam": "സംസ്ഥാന കലോത്സവ ട്രോഫിയുടെ ചരിത്രം, ജില്ലാ ജേതാക്കൾ, കമ്മിറ്റി അംഗങ്ങൾ, ഓരോ വർഷത്തെയും ഓർമ്മകൾ എന്നിവ സംരക്ഷിക്കുന്ന ഡിജിറ്റൽ വേദി.",
+  "taglineEnglish": "A Legacy of Excellence",
+  "taglineMalayalam": "മികവിന്റെ പാരമ്പര്യം",
+  "trophyEnglish": "The State Kalolsavam Trophy represents achievement, dedication and excellence in the arts. Verified history and specifications can be added here by the committee.",
+  "trophyMalayalam": "കലാരംഗത്തെ നേട്ടത്തിന്റെയും അർപ്പണബോധത്തിന്റെയും മികവിന്റെയും പ്രതീകമാണ് സംസ്ഥാന കലോത്സവ ട്രോഫി. സ്ഥിരീകരിച്ച ചരിത്രവും പ്രത്യേകതകളും കമ്മിറ്റി ഇവിടെ ചേർക്കാവുന്നതാണ്.",
+  "eventYear": 2027,
+  "eventNameEnglish": "State Kalolsavam 2027",
+  "eventNameMalayalam": "സംസ്ഥാന കലോത്സവം 2027",
+  "eventDates": "January 4–8, 2027",
+  "eventDatesMalayalam": "2027 ജനുവരി 4–8",
+  "eventVenueEnglish": "Kochi, Kerala",
+  "eventVenueMalayalam": "കൊച്ചി, കേരളം",
+  "organization": "NTU",
+  "committee": [
+    {
+      "designationEnglish": "Chairman",
+      "designationMalayalam": "ചെയർമാൻ",
+      "name": "ADV. PL BABU"
+    },
+    {
+      "designationEnglish": "General Convener",
+      "designationMalayalam": "ജനറൽ കൺവീനർ",
+      "name": "K V Bindu"
+    },
+    {
+      "designationEnglish": "Secretary",
+      "designationMalayalam": "സെക്രട്ടറി",
+      "name": "Manoj K Bhaskar"
+    },
+    {
+      "designationEnglish": "Secretary",
+      "designationMalayalam": "സെക്രട്ടറി",
+      "name": "Sajeev Kumar P V"
+    }
+  ]
+}

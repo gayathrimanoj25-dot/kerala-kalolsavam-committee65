@@ -1,0 +1,184 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: site
+    label: Website and committee details
+    type: file
+    path: data/site.json
+    fields:
+      - name: siteTitleEnglish
+        label: Website title (English)
+        type: string
+      - name: siteTitleMalayalam
+        label: Website title (Malayalam)
+        type: string
+      - name: introEnglish
+        label: Introduction (English)
+        type: text
+      - name: introMalayalam
+        label: Introduction (Malayalam)
+        type: text
+      - name: taglineEnglish
+        label: Tagline (English)
+        type: string
+      - name: taglineMalayalam
+        label: Tagline (Malayalam)
+        type: string
+      - name: trophyEnglish
+        label: About the trophy (English)
+        type: text
+      - name: trophyMalayalam
+        label: About the trophy (Malayalam)
+        type: text
+      - name: eventYear
+        label: Event year
+        type: number
+      - name: eventNameEnglish
+        label: Event name (English)
+        type: string
+      - name: eventNameMalayalam
+        label: Event name (Malayalam)
+        type: string
+      - name: eventDates
+        label: Event dates (English)
+        type: string
+      - name: eventDatesMalayalam
+        label: Event dates (Malayalam)
+        type: string
+      - name: eventVenueEnglish
+        label: Venue (English)
+        type: string
+      - name: eventVenueMalayalam
+        label: Venue (Malayalam)
+        type: string
+      - name: organization
+        label: Organization
+        type: string
+      - name: committee
+        label: Committee members
+        type: object
+        list: true
+        fields:
+          - name: designationEnglish
+            label: Designation (English)
+            type: string
+          - name: designationMalayalam
+            label: Designation (Malayalam)
+            type: string
+          - name: name
+            label: Member name
+            type: string
+
+  - name: winners
+    label: District winners
+    type: file
+    path: data/winners.json
+    list: true
+    fields:
+      - name: year
+        label: Competition year
+        type: number
+      - name: districtEnglish
+        label: District (English)
+        type: string
+        required: true
+      - name: districtMalayalam
+        label: District (Malayalam)
+        type: string
+      - name: position
+        label: Position / award
+        type: string
+      - name: points
+        label: Points
+        type: number
+      - name: confirmed
+        label: Officially confirmed
+        type: boolean
+      - name: noteEnglish
+        label: Notes (English)
+        type: text
+      - name: noteMalayalam
+        label: Notes (Malayalam)
+        type: text
+
+  - name: updates
+    label: Event updates
+    type: file
+    path: data/updates.json
+    list: true
+    fields:
+      - name: date
+        label: Date
+        type: date
+      - name: titleEnglish
+        label: Update title (English)
+        type: string
+      - name: titleMalayalam
+        label: Update title (Malayalam)
+        type: string
+      - name: detailsEnglish
+        label: Details (English)
+        type: text
+      - name: detailsMalayalam
+        label: Details (Malayalam)
+        type: text
+      - name: status
+        label: Status
+        type: select
+        options:
+          values:
+            - Pending
+            - Updated
+            - Confirmed
+
+  - name: gallery
+    label: Photo gallery
+    type: file
+    path: data/gallery.json
+    list: true
+    fields:
+      - name: image
+        label: Photograph
+        type: image
+      - name: captionEnglish
+        label: Caption (English)
+        type: string
+      - name: captionMalayalam
+        label: Caption (Malayalam)
+        type: string
+      - name: year
+        label: Competition year
+        type: number
+
+  - name: archive
+    label: Yearly archive
+    type: file
+    path: data/archive.json
+    list: true
+    fields:
+      - name: year
+        label: Year
+        type: number
+      - name: venueEnglish
+        label: Venue (English)
+        type: string
+      - name: venueMalayalam
+        label: Venue (Malayalam)
+        type: string
+      - name: dates
+        label: Dates
+        type: string
+      - name: winnerDistrictEnglish
+        label: Winning district (English)
+        type: string
+      - name: winnerDistrictMalayalam
+        label: Winning district (Malayalam)
+        type: string
+      - name: notesEnglish
+        label: Notes (English)
+        type: text
+      - name: notesMalayalam
+        label: Notes (Malayalam)
+        type: text
