@@ -1,0 +1,9 @@
+</> JSON
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kerala-kalolsavam-committee65",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "."
+  }
+}
