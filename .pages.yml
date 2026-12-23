@@ -102,6 +102,53 @@ content:
       - name: noteMalayalam
         label: Notes (Malayalam)
         type: text
+        
+  - name: programmes
+    label: Programmes and Results
+    type: file
+    path: data/programmes.json
+    list: true
+    fields:
+      - name: year
+        label: Competition year
+        type: number
+      - name: programmeEnglish
+        label: Programme name (English)
+        type: string
+        required: true
+      - name: programmeMalayalam
+        label: Programme name (Malayalam)
+        type: string
+      - name: categoryEnglish
+        label: Category (English)
+        type: string
+      - name: categoryMalayalam
+        label: Category (Malayalam)
+        type: string
+      - name: detailsEnglish
+        label: Programme details (English)
+        type: text
+      - name: detailsMalayalam
+        label: Programme details (Malayalam)
+        type: text
+      - name: winners
+        label: Winners
+        type: object
+        list: true
+        fields:
+          - name: districtEnglish
+            label: Winning district (English)
+            type: string
+          - name: districtMalayalam
+            label: Winning district (Malayalam)
+            type: string
+          - name: position
+            label: Position / Award
+            type: string
+          - name: confirmed
+            label: Officially confirmed
+            type: boolean
+
 
   - name: updates
     label: Event updates
