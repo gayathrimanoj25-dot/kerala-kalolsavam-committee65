@@ -13,6 +13,23 @@
 .malayalam{font-family:"Noto Sans Malayalam",Arial,sans-serif}header{background:radial-gradient(circle at 50% 0,#2b6245,var(--green) 68%);color:white;border-bottom:4px solid var(--gold)}
 .top{max-width:1160px;margin:auto;padding:25px 22px 20px;text-align:center}.eyebrow{color:var(--gold);letter-spacing:.18em;font-size:.76rem;font-weight:bold}
 h1{font-size:clamp(1.5rem,4vw,2.65rem);line-height:1.2;margin:8px 0;color:white}.subtitle{color:#f0dfb9;margin:3px 0 0;font-size:1.1rem}
+  .heading-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+}
+.ntu-logo{
+  width:55px;
+  height:55px;
+  object-fit:contain;
+  background:white;
+  border-radius:50%;
+  padding:4px;
+}
+.heading-row h1{
+  margin:8px 0;
+}
 .langbar{position:absolute;right:22px;top:16px}.langbar button{border:1px solid #d9b66e;background:transparent;color:#fff;padding:6px 10px;border-radius:20px;cursor:pointer}
 nav{background:var(--deep);position:sticky;top:0;z-index:10;box-shadow:0 3px 12px #0002}.navinner{max-width:1160px;margin:auto;display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px}
 nav a{color:#fff;text-decoration:none;padding:8px 11px;border-radius:5px;font-size:.9rem}nav a:hover,nav a:focus{background:#315d43;color:#ffe4a6}
@@ -34,7 +51,10 @@ body.lang-en [data-lang="ml"]{display:none!important}body.lang-ml [data-lang="en
 <body class="lang-en">
 <header id="home"><div class="top">
   <div class="eyebrow">OFFICIAL INFORMATION &amp; ARCHIVE</div>
+  <div class="heading-row">
+  <img src="https://www.ntukerala.com/images/logo.jpeg" alt="NTU Logo" class="ntu-logo">
   <h1 id="site-title">STATE KALOLSAVAM TROPHY COMMITTEE</h1>
+</div>
   <div class="subtitle malayalam" id="site-title-ml" data-lang="ml">സംസ്ഥാന കലോത്സവം ട്രോഫി കമ്മിറ്റി</div>
   <div class="langbar"><button type="button" id="lang-en">English</button> <button type="button" id="lang-ml">മലയാളം</button></div>
 </div></header>
