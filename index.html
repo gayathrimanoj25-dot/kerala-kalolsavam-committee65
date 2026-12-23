@@ -46,6 +46,34 @@ footer{background:var(--green);color:#fff;text-align:center;padding:28px 20px;ma
 [data-lang="ml"]{font-family:"Noto Sans Malayalam",Arial,sans-serif}
 body.lang-en [data-lang="ml"]{display:none!important}body.lang-ml [data-lang="en"]{display:none!important}
 @media(max-width:760px){.hero-wrap{grid-template-columns:1fr;padding:30px 18px}.hero img{max-height:340px}.cards,.info-grid,.gallery{grid-template-columns:1fr}main{padding:0 18px}.navinner{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}nav a{white-space:nowrap;font-size:.84rem}.gallery img{height:auto;max-height:320px}.langbar{position:static;text-align:center;padding:0 0 10px}}
+.programme-card{
+  background:#fffdf5;
+  border:1px solid #d8c69a;
+  border-radius:12px;
+  margin:14px 0;
+  padding:16px 20px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.06);
+}
+.programme-card summary{
+  cursor:pointer;
+  color:#174b35;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  font-size:1.05rem;
+}
+.programme-card summary:hover{
+  color:#a47720;
+}
+.programme-details{
+  border-top:1px solid #e5d8b8;
+  margin-top:14px;
+  padding-top:12px;
+}
+.programme-details li{
+  margin:8px 0;
+}
 </style>
 </head>
 <body class="lang-en">
@@ -61,7 +89,7 @@ body.lang-en [data-lang="ml"]{display:none!important}body.lang-ml [data-lang="en
 <nav aria-label="Main navigation"><div class="navinner">
   <a href="#home"><span data-lang="en">Home</span><span data-lang="ml">ഹോം</span></a>
   <a href="#trophy"><span data-lang="en">About the Trophy</span><span data-lang="ml">ട്രോഫിയെക്കുറിച്ച്</span></a>
-  <a href="#event"><span data-lang="en">2027 Kalolsavam</span><span data-lang="ml">കലോത്സവം 2027</span></a>
+  <a href="#programmes"><span data-lang="en">Programmes & Results</span><span data-lang="ml">മത്സരങ്ങളും ഫലങ്ങളും</span></a>
   <a href="#winners"><span data-lang="en">District Winners</span><span data-lang="ml">ജില്ലാ ജേതാക്കൾ</span></a>
   <a href="#committee"><span data-lang="en">Committee</span><span data-lang="ml">കമ്മിറ്റി</span></a>
   <a href="#gallery"><span data-lang="en">Gallery</span><span data-lang="ml">ചിത്രശാല</span></a>
@@ -93,6 +121,18 @@ body.lang-en [data-lang="ml"]{display:none!important}body.lang-ml [data-lang="en
   </div>
   <h3><span data-lang="en">Daily updates</span><span data-lang="ml">ദൈനംദിന വിവരങ്ങൾ</span></h3>
   <div id="updates-table"></div>
+</section>
+  <section id="programmes">
+  <div class="section-kicker">03 / Programmes and Results</div>
+  <h2 class="section-title">
+    <span data-lang="en">Programmes & Results</span>
+    <span data-lang="ml">മത്സരങ്ങളും ഫലങ്ങളും</span>
+  </h2>
+  <p>
+    <span data-lang="en">Select a programme to view its details and winners.</span>
+    <span data-lang="ml">വിശദാംശങ്ങളും വിജയികളെയും അറിയാൻ ഓരോ മത്സരവും തിരഞ്ഞെടുക്കുക.</span>
+  </p>
+  <div id="programmes-content"></div>
 </section>
 <section id="winners">
   <div class="section-kicker">03 / Achievements</div><h2 class="section-title"><span data-lang="en">District Winners</span><span data-lang="ml">ജില്ലാ ജേതാക്കൾ</span></h2>
@@ -149,6 +189,30 @@ function renderWinners(items){
  const rows=(items||[]).filter(x=>x.confirmed).map(x=>`<tr><td>${esc(x.year)}</td><td><span data-lang="en">${esc(x.districtEnglish)}</span><span data-lang="ml">${esc(x.districtMalayalam)}</span></td><td>${esc(x.position||"Winner")}</td><td>${x.points==null?"—":esc(x.points)}</td></tr>`).join("");
  $("winners-content").innerHTML=rows?renderTable(["Year / വർഷം","District / ജില്ല","Position / സ്ഥാനം","Points / പോയിന്റ്"],rows):`<div class="notice"><strong>2027 result:</strong> Awaiting official confirmation. / ഔദ്യോഗിക ഫലം കാത്തിരിക്കുന്നു.</div>`;
 }
+  function renderProgrammes(items){
+ const cards=(items||[]).map((p,i)=>{
+   const winners=(p.winners||[]).filter(w=>w.confirmed);
+   const winnerList=winners.length
+     ? `<ul>${winners.map(w=>`<li><strong>${esc(w.position||"Winner")}</strong> — <span data-lang="en">${esc(w.districtEnglish)}</span><span data-lang="ml">${esc(w.districtMalayalam)}</span></li>`).join("")}</ul>`
+     : `<p class="notice"><span data-lang="en">Winners will be displayed after official confirmation.</span><span data-lang="ml">ഔദ്യോഗിക സ്ഥിരീകരണത്തിന് ശേഷം വിജയികളെ പ്രസിദ്ധീകരിക്കുന്നതാണ്.</span></p>`;
+
+   return `
+    <details class="programme-card">
+      <summary>
+        <strong><span data-lang="en">${esc(p.programmeEnglish)}</span><span data-lang="ml">${esc(p.programmeMalayalam)}</span></strong>
+        <span>${esc(p.categoryEnglish||"")}</span>
+      </summary>
+      <div class="programme-details">
+        <p><strong>${esc(p.year||"2027")}</strong></p>
+        <p><span data-lang="en">${esc(p.detailsEnglish||"")}</span><span data-lang="ml">${esc(p.detailsMalayalam||"")}</span></p>
+        <h3><span data-lang="en">Winners</span><span data-lang="ml">വിജയികൾ</span></h3>
+        ${winnerList}
+      </div>
+    </details>`;
+ }).join("");
+
+ $("programmes-content").innerHTML=cards||`<div class="notice"><span data-lang="en">Programme details will be added soon.</span><span data-lang="ml">മത്സരങ്ങളുടെ വിവരങ്ങൾ ഉടൻ ചേർക്കുന്നതാണ്.</span></div>`;
+}
 function renderGallery(items){
  $("gallery-content").innerHTML=(items||[]).map(x=>`<figure><img loading="lazy" src="${esc(localImage(x.image))}" alt="${esc(x.captionEnglish||"Kalolsavam photograph")}"><figcaption><span data-lang="en">${esc(x.captionEnglish)}</span><span data-lang="ml">${esc(x.captionMalayalam)}</span> · ${esc(x.year||"")}</figcaption></figure>`).join("");
 }
@@ -157,10 +221,20 @@ function renderArchive(items){
 }
 (async()=>{
  try{
-  const [site,winners,updates,gallery,archive]=await Promise.all([
-   loadJSON("data/site.json"),loadJSON("data/winners.json"),loadJSON("data/updates.json"),loadJSON("data/gallery.json"),loadJSON("data/archive.json")
+  const [site,winners,updates,gallery,archive,programmes]=await Promise.all([
+   loadJSON("data/site.json"),
+   loadJSON("data/winners.json"),
+   loadJSON("data/updates.json"),
+   loadJSON("data/gallery.json"),
+   loadJSON("data/archive.json"),
+   loadJSON("data/programmes.json")
   ]);
-  renderSite(site);renderUpdates(updates);renderWinners(winners);renderGallery(gallery);renderArchive(archive);
+  renderSite(site);
+  renderUpdates(updates);
+  renderWinners(winners);
+  renderGallery(gallery);
+  renderArchive(archive);
+  renderProgrammes(programmes);
  }catch(err){console.error(err);$("winners-content").innerHTML='<div class="notice">Some website information could not be loaded. Please refresh the page later.</div>';}
 })();
 </script>
