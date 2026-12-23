@@ -190,28 +190,68 @@ function renderWinners(items){
  $("winners-content").innerHTML=rows?renderTable(["Year / വർഷം","District / ജില്ല","Position / സ്ഥാനം","Points / പോയിന്റ്"],rows):`<div class="notice"><strong>2027 result:</strong> Awaiting official confirmation. / ഔദ്യോഗിക ഫലം കാത്തിരിക്കുന്നു.</div>`;
 }
   function renderProgrammes(items){
- const cards=(items||[]).map((p,i)=>{
-   const winners=(p.winners||[]).filter(w=>w.confirmed);
-   const winnerList=winners.length
-     ? `<ul>${winners.map(w=>`<li><strong>${esc(w.position||"Winner")}</strong> — <span data-lang="en">${esc(w.districtEnglish)}</span><span data-lang="ml">${esc(w.districtMalayalam)}</span></li>`).join("")}</ul>`
-     : `<p class="notice"><span data-lang="en">Winners will be displayed after official confirmation.</span><span data-lang="ml">ഔദ്യോഗിക സ്ഥിരീകരണത്തിന് ശേഷം വിജയികളെ പ്രസിദ്ധീകരിക്കുന്നതാണ്.</span></p>`;
+ const allItems=items||[];
 
-   return `
-    <details class="programme-card">
-      <summary>
-        <strong><span data-lang="en">${esc(p.programmeEnglish)}</span><span data-lang="ml">${esc(p.programmeMalayalam)}</span></strong>
+ const searchBox=`
+ <input type="search" id="programme-search"
+ placeholder="Search programme / മത്സരം തിരയുക..."
+ style="width:100%;padding:12px;margin:15px 0;border:1px solid #cbb98c;border-radius:8px;font-size:16px;">
+ <div id="programme-results"></div>`;
+
+ $("programmes-content").innerHTML=searchBox;
+
+ function showProgrammes(query=""){
+   const q=query.toLowerCase().trim();
+
+   const filtered=allItems.filter(p=>
+     [p.programmeEnglish,p.programmeMalayalam,p.categoryEnglish,p.categoryMalayalam]
+       .some(v=>(v||"").toLowerCase().includes(q))
+   );
+
+   const cards=filtered.map(p=>{
+     const winners=(p.winners||[]).filter(w=>w.confirmed);
+
+     const winnerList=winners.length
+       ? `<ul>${winners.map(w=>`
+          <li>
+           <strong>${esc(w.winnerNameEnglish||w.winnerNameMalayalam||"Winner")}</strong>
+           ${w.winnerNameMalayalam?`<span data-lang="ml">${esc(w.winnerNameMalayalam)}</span>`:""}
+           — <span data-lang="en">${esc(w.districtEnglish)}</span>
+           <span data-lang="ml">${esc(w.districtMalayalam)}</span>
+           (${esc(w.position||"Winner")})
+          </li>`).join("")}</ul>`
+       : `<p class="notice">
+          <span data-lang="en">Results will be updated after official confirmation.</span>
+          <span data-lang="ml">ഔദ്യോഗിക സ്ഥിരീകരണത്തിന് ശേഷം ഫലങ്ങൾ പ്രസിദ്ധീകരിക്കുന്നതാണ്.</span>
+         </p>`;
+
+     return `
+      <details class="programme-card">
+       <summary>
+        <strong>
+         <span data-lang="en">${esc(p.programmeEnglish)}</span>
+         <span data-lang="ml">${esc(p.programmeMalayalam)}</span>
+        </strong>
         <span>${esc(p.categoryEnglish||"")}</span>
-      </summary>
-      <div class="programme-details">
+       </summary>
+       <div class="programme-details">
         <p><strong>${esc(p.year||"2027")}</strong></p>
-        <p><span data-lang="en">${esc(p.detailsEnglish||"")}</span><span data-lang="ml">${esc(p.detailsMalayalam||"")}</span></p>
-        <h3><span data-lang="en">Winners</span><span data-lang="ml">വിജയികൾ</span></h3>
+        <p>
+         <span data-lang="en">${esc(p.detailsEnglish||"")}</span>
+         <span data-lang="ml">${esc(p.detailsMalayalam||"")}</span>
+        </p>
+        <h3><span data-lang="en">Winners / Results</span><span data-lang="ml">വിജയികൾ / ഫലങ്ങൾ</span></h3>
         ${winnerList}
-      </div>
-    </details>`;
- }).join("");
+       </div>
+      </details>`;
+   }).join("");
 
- $("programmes-content").innerHTML=cards||`<div class="notice"><span data-lang="en">Programme details will be added soon.</span><span data-lang="ml">മത്സരങ്ങളുടെ വിവരങ്ങൾ ഉടൻ ചേർക്കുന്നതാണ്.</span></div>`;
+   $("programme-results").innerHTML=cards||
+    `<div class="notice">No matching programmes found. / പൊരുത്തപ്പെടുന്ന മത്സരങ്ങൾ കണ്ടെത്തിയില്ല.</div>`;
+ }
+
+ $("programme-search").addEventListener("input",e=>showProgrammes(e.target.value));
+ showProgrammes();
 }
 function renderGallery(items){
  $("gallery-content").innerHTML=(items||[]).map(x=>`<figure><img loading="lazy" src="${esc(localImage(x.image))}" alt="${esc(x.captionEnglish||"Kalolsavam photograph")}"><figcaption><span data-lang="en">${esc(x.captionEnglish)}</span><span data-lang="ml">${esc(x.captionMalayalam)}</span> · ${esc(x.year||"")}</figcaption></figure>`).join("");
