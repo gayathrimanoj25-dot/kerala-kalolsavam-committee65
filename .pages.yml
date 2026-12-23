@@ -103,6 +103,7 @@ content:
         label: Notes (Malayalam)
         type: text
         
+  
   - name: programmes
     label: Programmes and Results
     type: file
@@ -136,12 +137,12 @@ content:
         type: object
         list: true
         fields:
-              - name: winnerNameEnglish
-              label: Winner name (English)
-              type: string
-            - name: winnerNameMalayalam
-              label: Winner name (Malayalam)
-              type: string
+          - name: winnerNameEnglish
+            label: Winner name (English)
+            type: string
+          - name: winnerNameMalayalam
+            label: Winner name (Malayalam)
+            type: string
           - name: districtEnglish
             label: Winning district (English)
             type: string
