@@ -163,7 +163,7 @@ body.lang-en [data-lang="ml"]{display:none!important}body.lang-ml [data-lang="en
 <script>
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const localImage = p => p && (p.startsWith("http://") || p.startsWith("https://") || p.startsWith("/")) ? p : p ? "/" + p : "";
+const localImage = p => p && (p.startsWith("http://") || p.startsWith("https://")) ? p : p ? p.replace(/^\/+/, "") : "";
 function setLang(lang){document.body.classList.toggle("lang-en",lang==="en");document.body.classList.toggle("lang-ml",lang==="ml");document.documentElement.lang=lang==="ml"?"ml":"en";}
 $("lang-en").addEventListener("click",()=>setLang("en"));$("lang-ml").addEventListener("click",()=>setLang("ml"));
 async function loadJSON(file){const r=await fetch(file,{cache:"no-store"});if(!r.ok)throw new Error("Unable to load "+file);return r.json();}
